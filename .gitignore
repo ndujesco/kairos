@@ -31,8 +31,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Keep local environment files private; commit only the safe setup template.
 .env*
+!/.env.example
 
 # vercel
 .vercel

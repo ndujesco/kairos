@@ -18,7 +18,7 @@ An internal trust system caps how much newcomers can raise and unlocks bigger ca
 
 This is a functioning prototype: escrow accounting, disbursements, per-donor attribution, notifications, vouching, trust levels and the public ledger are real, running code. Identity checks (NIBSS/NIMC), card payments (Paystack/Flutterwave) are simulated, each mapping 1:1 to a production Nigerian API. Supporting files upload to Cloudinary as authenticated assets. MongoDB stores only their metadata and cause links. They can be attached during intake or later by the cause owner, and become viewable through the app when the cause is published.
 
-The intake asks at most five questions, accepts supplied demonstration details, and falls back locally if the model times out. Email is optional; use a handle and password to sign in. Signed-out visitors can donate anonymously and follow the public ledger. Personal receipt notifications require an account.
+The intake asks at most eight questions and accepts supplied demonstration details. It uses live Anthropic replies and offers retry when the model is unavailable. Email is optional; use a handle and password to sign in. Signed-out visitors can donate anonymously and follow the public ledger. Personal receipt notifications require an account.
 
 For current progress, deployment details and exact conversation history paths, read [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
 
@@ -27,19 +27,24 @@ Cloudinary needs server-only `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `
 ## Run it
 
 ```bash
-# prerequisites: Node 20+, MongoDB running locally
+# prerequisites: Node 22+, MongoDB running locally
 npm install
 
-# environment
-echo 'MONGODB_URI=mongodb://127.0.0.1:27017/kairos' > .env.local
-# optional - enables the live AI interviewer (falls back to a scripted one without it):
-# echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env.local
-
-# demo data (6 personas, 4 causes, full money history)
-npm run seed
+# first-time environment setup; then edit .env.local with your own values
+cp .env.example .env.local
 
 npm run dev        # → http://localhost:3000
 ```
+
+The committed [.env.example](.env.example) lists the app's environment settings with blank credentials. Keep your populated `.env.local` private; Git ignores it.
+
+- `MONGODB_URI` selects your own development database. The template defaults to local MongoDB.
+- `ANTHROPIC_API_KEY` is required to use the AI interviewer. The rest of the app can start without it; there is no scripted interview fallback.
+- The three `CLOUDINARY_*` credentials enable supporting-document storage. `CLOUDINARY_UPLOAD_FOLDER` optionally changes the folder under `kairos/`.
+- SMTP credentials enable email receipts. With them blank, email delivery is disabled; in-app notifications remain available.
+- `APP_URL` controls links in emails; `NEXT_PUBLIC_APP_URL` controls public metadata, sitemap and robots URLs. Set both to your deployed HTTPS origin when deploying, and configure server credentials in your hosting environment.
+
+For optional demo data (six personas, four causes and payment history), run `npm run seed` only against your own disposable development database. It deletes existing causes, donations, disbursements, notifications and comments, and replaces the seeded personas in that database.
 
 To reset existing demo account passwords without changing any profiles, causes or payment history, run `npm run accounts:passwords`. Do not reseed the database for this.
 
