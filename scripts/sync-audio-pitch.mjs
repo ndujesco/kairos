@@ -15,6 +15,8 @@ const files = [
   { source: 'ugo-audio-sw.js', destination: 'public/ugo-audio-sw.js' },
   { source: 'faith-demo-audio.html', destination: 'public/faith-demo-audio.html' },
   { source: 'faith-demo-audio-sw.js', destination: 'public/faith-demo-audio-sw.js' },
+  { source: 'demo-audio.html', destination: 'public/demo-audio.html' },
+  { source: 'demo-audio-sw.js', destination: 'public/demo-audio-sw.js' },
 ];
 const args = process.argv.slice(2);
 if (args.some((arg) => arg !== '--check')) throw new Error('Usage: node scripts/sync-audio-pitch.mjs [--check]');
@@ -34,7 +36,7 @@ async function writeChanged(path, bytes) {
 // the committed catalogue. Locally, use the canonical source catalogue.
 const hasSource = await exists(source);
 let recordings = 0;
-for (const folder of ['ugo-audio', 'faith-demo-audio']) {
+for (const folder of ['ugo-audio', 'faith-demo-audio', 'demo-audio']) {
   const catalog = JSON.parse(await readFile(resolve(hasSource ? source : resolve(website, 'public'), `${folder}/catalog.json`), 'utf8'));
   const assets = ['catalog.json', ...catalog.tracks.map((track) => track.file), ...Object.values(catalog.sessions).map((session) => session.file)];
   if (new Set(assets).size !== assets.length) throw new Error('Duplicate rehearsal audio asset.');
@@ -58,6 +60,7 @@ if (hasSource) {
     page: '/audio-ptch.html',
     rehearsalPage: '/ugo-audio.html',
     demoAudioPage: '/faith-demo-audio.html',
+    twbDemoAudioPage: '/demo-audio.html',
     files: inputs.map(({ bytes, ...file }) => file),
   }, null, 2) + '\n');
   if (!check) {
@@ -83,4 +86,4 @@ for (const file of files) {
     throw new Error(`Audio player integrity check failed: ${file.destination}. Run npm run audio:sync from the full Kairos workspace.`);
   }
 }
-console.log(`Audio pitch ${check ? 'check' : 'sync'} passed: three players and ${recordings} rehearsal recordings.`);
+console.log(`Audio pitch ${check ? 'check' : 'sync'} passed: ${files.filter((f) => f.destination.endsWith(".html")).length} players and ${recordings} rehearsal recordings.`);

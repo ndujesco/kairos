@@ -1,0 +1,254 @@
+{
+  "title": "TWB demo audio",
+  "date": "2026-12-25",
+  "tracks": [
+    {
+      "id": "ai-interview",
+      "number": 1,
+      "title": "AI interview",
+      "description": "The need, who gets paid and the Remita reference",
+      "file": "tracks/01-ai-interview.m4a",
+      "duration": 38.816,
+      "size": 621166,
+      "sha256": "2661ee6691f270d3447d55c92b084270f8803ecb1b1b426ed02053a07676cec2",
+      "source_start": 2.4,
+      "source_end": 41.21575,
+      "transcript": [
+        "Ugochukwu needs help with his school fees, and so having created an account, he signs up to the website and goes ahead to create a cause.",
+        "As you can see, he doesn't just fill a form. This is an interview with AI, and that is a real live model answering. It asks for what exactly the money is for. It asks for who exactly gets paid, how much will be paid, and when exactly the money is due.",
+        "You can see it asks for the Remita reference in this case, because he claims to be a student of a federal university who wants to pay his fees. This is the detail that he cannot forge, and even if it seems like the AI interviewer isn't thorough in drilling him for document proofs and the like, it notes this verifiable detail and goes ahead to create the case for him."
+      ]
+    },
+    {
+      "id": "itemised-budget",
+      "number": 2,
+      "title": "Itemised budget",
+      "description": "The amount and the institution to be paid",
+      "file": "tracks/02-itemised-budget.m4a",
+      "duration": 8.975,
+      "size": 146403,
+      "sha256": "4f16e9b1f8fd81b7f0848901a516b40779817edc33de757392167939ce58267a",
+      "source_start": 41.237,
+      "source_end": 50.211875,
+      "transcript": [
+        "And then out comes the published itemised budget, with the receiver of the money clearly stated. In this case, three hundred thousand naira to be paid to the University of Lagos."
+      ]
+    },
+    {
+      "id": "nin-face-check",
+      "number": 3,
+      "title": "NIN and face check",
+      "description": "The identity check shown in the recording",
+      "file": "tracks/03-nin-face-check.m4a",
+      "duration": 8.426,
+      "size": 137194,
+      "sha256": "b244b1ad225803abdc8fb0ba0e215749096109a07f872972f29c30bb8254f689",
+      "source_start": 50.451,
+      "source_end": 58.87725,
+      "transcript": [
+        "He then proves who he is, with his NIN and his face matched against the registry. This is important, because an NIN number can be leaked, but not a live face."
+      ]
+    },
+    {
+      "id": "fraud-check",
+      "number": 4,
+      "title": "Fraud and bill check",
+      "description": "The checks described before fundraising",
+      "file": "tracks/04-fraud-check.m4a",
+      "duration": 10.271,
+      "size": 163405,
+      "sha256": "9e25c546ee50943723782be283eda64e96b37d8cbfc64edf3fe2977a5392bffb",
+      "source_start": 58.881,
+      "source_end": 69.152,
+      "transcript": [
+        "And this is where it runs the fraud check. It scans for reused images, contradictory dates and unrealistic budgets, and also in this case a valid Remita number that is actually owned by Ugochukwu."
+      ]
+    },
+    {
+      "id": "okefe-donates",
+      "number": 5,
+      "title": "Okefe donates",
+      "description": "His contribution, the fee shown first and escrow",
+      "file": "tracks/05-okefe-donates.m4a",
+      "duration": 14.521,
+      "size": 230525,
+      "sha256": "836cf0d8241e0a14ca865e4755476563e9f3c9951c7420bee4c6723be885f3e5",
+      "source_start": 71.667,
+      "source_end": 86.188,
+      "transcript": [
+        "Now, we see a donor named Okefe, who gives a hundred and fifty thousand naira. Before he agreed, he is shown what we would take. This is tentatively two percent, capped at five thousand naira. All this lands in escrow, not in Ugo's account."
+      ]
+    },
+    {
+      "id": "anonymous-donation",
+      "number": 6,
+      "title": "Share the link, give anonymously",
+      "description": "A WhatsApp link opened in a private browser",
+      "file": "tracks/06-anonymous-donation.m4a",
+      "duration": 22.41,
+      "size": 367399,
+      "sha256": "9ec255c9e50740eaafa0c5a494cf459ef39a314495ca59d2dd8c1a5e077ca435",
+      "source_start": 88.533,
+      "source_end": 110.943,
+      "transcript": [
+        "While signing up on Kairos is very easy, some people might still choose not to and so Ugochukwu can copy this link and paste it on any social media platform, WhatsApp in this case.",
+        "Anyone who sees this link can click on it or copy it and paste it in any browser. Now this potential donor pastes it on the private browser and as you can see the donation will be anonymous."
+      ]
+    },
+    {
+      "id": "abigail-donates",
+      "number": 7,
+      "title": "Abigail donates the balance",
+      "description": "Two accounts, the remaining balance and the upkeep fee",
+      "file": "tracks/07-abigail-donates.m4a",
+      "duration": 30.947,
+      "size": 503125,
+      "sha256": "fe116ea1b3e699600f3d9cd07a58f00976e5afb3ed393764c7657331fa768da4",
+      "source_start": 115.904,
+      "source_end": 146.851,
+      "transcript": [
+        "Now, on the left is Ugochukwu's account, and on the right is another potential donor, namely Abigail. These are two separate browsers with the named accounts logged in.",
+        "Now as you can see, a hundred and forty seven thousand naira has been raised by Okefe, and a hundred and fifty three thousand naira is still needed. Abigail donates this balance.",
+        "Before she agrees to pay, notice that she is told what portion of the amount will be taken to maintain the app. As earlier mentioned, this is our tentative business model. We resort to this when we are unable to get any sponsors at all."
+      ]
+    },
+    {
+      "id": "live-updates",
+      "number": 8,
+      "title": "Live updates",
+      "description": "Balances update and Ugo gets a notification",
+      "file": "tracks/08-live-updates.m4a",
+      "duration": 8.667,
+      "size": 141725,
+      "sha256": "fe9ed7f32b91ffd196ede903acae856f8e8dbbbbf7c7a25ba4d0fc4f005b7b35",
+      "source_start": 147.906,
+      "source_end": 156.573,
+      "transcript": [
+        "Notice also that as soon as she gives this money, it updates automatically everywhere, and Ugo gets a notification that his money is complete."
+      ]
+    },
+    {
+      "id": "wallet",
+      "number": 9,
+      "title": "Wallet and escrow",
+      "description": "Why the organiser cannot withdraw the money",
+      "file": "tracks/09-wallet.m4a",
+      "duration": 12.168,
+      "size": 200029,
+      "sha256": "04186cd407584f406c8b8f38e27ebe1ed3da29a374a44c6a044a43f9aa505702",
+      "source_start": 157.092,
+      "source_end": 169.26039583333332,
+      "transcript": [
+        "Now, let's look at Ugo's wallet. Notice that this money does not land in Ugo's account, neither can Ugo even withdraw any of it. The money is kept in escrow with a licensed partner, and Ugo cannot touch any of it."
+      ]
+    },
+    {
+      "id": "pay-fees",
+      "number": 10,
+      "title": "Pay fees",
+      "description": "Check the bill, settle it and get the receipt",
+      "file": "tracks/10-pay-fees.m4a",
+      "duration": 12.549,
+      "size": 204719,
+      "sha256": "003dfeada528f213dc5e7a8bf9c0ea29e2cd1f39b414c6e629d57a84c0704579",
+      "source_start": 169.594,
+      "source_end": 182.143,
+      "transcript": [
+        "He clicks on Pay fees, and the AI, after getting results from the API, confirms the biller, the amount, and checks if it is unpaid, and then it settles it. We then get a receipt from the university."
+      ]
+    },
+    {
+      "id": "donor-receipt",
+      "number": 11,
+      "title": "Donor receipt",
+      "description": "Abigail sees her own share of the payment",
+      "file": "tracks/11-donor-receipt.m4a",
+      "duration": 13.328,
+      "size": 219290,
+      "sha256": "690563ef436955f232255da99c397c956b8342171ef99f4e22a25fe566bb1f6a",
+      "source_start": 182.405,
+      "source_end": 195.73333333333332,
+      "transcript": [
+        "As soon as this payment is made, Abigail gets notified that Ugo's fees has been paid, as well as a breakdown of what portion of her donation paid the fees. She does not just get a thank you, she gets a receipt, one that she can inspect herself."
+      ]
+    }
+  ],
+  "sessions": {
+    "all": {
+      "file": "all.m4a",
+      "duration": 195.733,
+      "size": 2975974,
+      "sha256": "dc34bc4907d77e59192f179241b6c31833e58f5dfe5ce3118e271a32ced46ac3",
+      "chapters": [
+        {
+          "id": "ai-interview",
+          "start": 0.0,
+          "end": 41.21575
+        },
+        {
+          "id": "itemised-budget",
+          "start": 41.21575,
+          "end": 50.211875
+        },
+        {
+          "id": "nin-face-check",
+          "start": 50.211875,
+          "end": 58.87725
+        },
+        {
+          "id": "fraud-check",
+          "start": 58.87725,
+          "end": 71.567
+        },
+        {
+          "id": "okefe-donates",
+          "start": 71.567,
+          "end": 88.433
+        },
+        {
+          "id": "anonymous-donation",
+          "start": 88.433,
+          "end": 115.804
+        },
+        {
+          "id": "abigail-donates",
+          "start": 115.804,
+          "end": 147.906
+        },
+        {
+          "id": "live-updates",
+          "start": 147.906,
+          "end": 156.573
+        },
+        {
+          "id": "wallet",
+          "start": 156.573,
+          "end": 169.26039583333332
+        },
+        {
+          "id": "pay-fees",
+          "start": 169.26039583333332,
+          "end": 182.20089583333333
+        },
+        {
+          "id": "donor-receipt",
+          "start": 182.20089583333333,
+          "end": 195.73333333333332
+        }
+      ]
+    }
+  },
+  "source": {
+    "file": "hackathons/2026-12 TWD/final materials/Kairos-TWB-Demo.mp4",
+    "sha256": "72e679dfb16a5ab311381bd1c988f352df31e1242143c4100b8e56cc0d9bd37c",
+    "duration": 195.733333,
+    "note": "Audio of the TWB demo (Kairos-TWB-Demo.mp4). The movie is unchanged."
+  },
+  "processing": {
+    "filters": "highpass=f=80,lowpass=f=10000,equalizer=f=2300:t=o:w=1.2:g=1.5,acompressor=threshold=0.14:ratio=2.5:attack=10:release=130:knee=3:makeup=1",
+    "target_lufs": -16,
+    "target_true_peak_dbtp": -2,
+    "note": "Whole-recording speech levelling; original voice, words, pace and timing retained."
+  },
+  "revision": "2533c47b1709"
+}

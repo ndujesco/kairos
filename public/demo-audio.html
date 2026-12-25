@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153f32">
+<meta name="description" content="Listen to the Kairos demo, or repeat any of its eleven steps. Voice levelled for phone playback.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Demo audio · Kairos</title>
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1b322a;background:#f3f6f3;font-synthesis:none;--green:#153f32;--muted:#65766e;--line:#dde5de;--accent:#cbe998}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 0 0,#e5eee5,transparent 55%);min-height:100vh;min-height:100svh}button,input,select{font:inherit}button,a,select,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.55}a{color:inherit}button,select{min-height:44px}svg{display:block;width:22px;height:22px;flex-shrink:0}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #77a647;outline-offset:4px}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.shell{max-width:1100px;margin:0 auto;padding:36px 32px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.14em;font-size:14px;text-decoration:none}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--green);color:var(--accent)}.edition{color:var(--muted);font-size:14px}.intro{margin:42px 0 25px}.eyebrow{font-size:14px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-.045em;font-weight:650;margin:9px 0 12px}.intro p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}.modes{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.mode{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font-size:15px;font-weight:600}.mode .mode-time{color:var(--muted);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}.mode[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}.mode[aria-pressed=true] .mode-time{color:#d2e3d6}.mode:hover{border-color:#7c9988}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;align-items:start}.player{position:sticky;top:24px;background:var(--green);color:white;border-radius:24px;padding:28px;box-shadow:0 14px 35px #153f3212;overflow:hidden}.player-top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#c5d8ce;font-size:14px}.badge{display:inline-flex;align-items:center;gap:7px;font-size:14px}.signal{display:flex;align-items:center;gap:3px;height:18px;color:var(--accent)}.signal i{width:3px;height:6px;border-radius:2px;background:currentColor}.signal i:nth-child(2){height:14px}.signal i:nth-child(3){height:10px}.signal i:nth-child(4){height:18px}.playing .signal i{animation:wave .8s ease-in-out infinite alternate}.playing .signal i:nth-child(2){animation-delay:-.4s}.playing .signal i:nth-child(3){animation-delay:-.2s}@keyframes wave{to{transform:scaleY(.35)}}.now{padding:38px 0 30px;min-height:181px}.now small{color:var(--accent);font-size:14px;font-weight:600}.now h2{margin:12px 0;font-size:clamp(28px,3.6vw,35px);font-weight:550;line-height:1.16;letter-spacing:-.035em}.now p{margin:0;font-size:14px;line-height:1.5;color:#c5d8ce;min-height:21px}.progress-label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#c5d8ce;font-size:14px}.progress-label span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seek{--progress:0%;display:block;width:100%;height:44px;appearance:none;-webkit-appearance:none;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}.seek::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,var(--accent) var(--progress),#48685a var(--progress))}.seek::-moz-range-track{height:5px;border-radius:8px;background:#48685a}.seek::-moz-range-progress{height:5px;border-radius:8px;background:var(--accent)}.seek::-webkit-slider-thumb{width:21px;height:21px;margin-top:-8px;appearance:none;-webkit-appearance:none;border:4px solid white;border-radius:50%;background:var(--green);box-shadow:0 1px 8px #0002}.seek::-moz-range-thumb{box-sizing:border-box;width:21px;height:21px;border:4px solid white;border-radius:50%;background:var(--green)}.times{display:flex;justify-content:space-between;font-size:14px;color:#c5d8ce;font-variant-numeric:tabular-nums}.times span:first-child{color:white}.transport{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:28px -4px}.icon-button{display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;background:transparent;color:#d8e4db;border-radius:50%}.icon-button:hover{background:#ffffff12}.skip svg{width:29px;height:29px}.skip text{font-family:inherit;font-size:10px;font-weight:650;fill:currentColor;stroke:none}.play{display:grid;place-items:center;flex-shrink:0;width:72px;height:72px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--green);box-shadow:0 5px 20px #0001}.play:hover{background:#d9f4ac}.play svg{width:28px;height:28px}.settings{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #ffffff24;padding-top:16px;font-size:14px}.repeat{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.repeat input{width:18px;height:18px;accent-color:var(--accent);margin:0}.speed{display:flex;align-items:center;gap:6px}.select{position:relative}.select svg{width:12px;height:12px;position:absolute;right:10px;top:16px;pointer-events:none}select{appearance:none;background:#ffffff0d;color:#fff;border:1px solid #ffffff30;border-radius:10px;padding:8px 27px 8px 11px;font-size:16px}option{color:var(--green);background:#fff}.player-links{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.text-button{border:0;background:transparent;color:inherit;padding:8px 0;font-size:14px;text-underline-offset:4px}.text-button:hover{text-decoration:underline}.download{font-size:14px;padding:12px 0;color:#c5d8ce;text-decoration:none}.download:hover{text-decoration:underline}#error{color:#ffe1d8;font-size:14px;line-height:1.5;border-top:1px solid #ffffff24;padding-top:16px;margin:12px 0 0}.native{width:100%;margin-top:15px}
+.library{border:1px solid var(--line);border-radius:24px;background:#fff;overflow:hidden}.library-head{padding:25px 24px 19px;border-bottom:1px solid #edf1ed}.library-head h2{margin:0;font-size:19px;font-weight:650;letter-spacing:-.025em}.library-head p{margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.5}.track-list{list-style:none;padding:6px 12px;margin:0}.track-row{display:flex;width:100%;align-items:center;gap:13px;background:transparent;color:inherit;text-align:left;border:1px solid transparent;border-radius:12px;padding:13px 12px;min-height:61px}.track-row:hover{background:#f6f8f5}.track-row[aria-current=true]{background:#edf4e8;border-color:#dce9d2}.track-number{width:25px;flex-shrink:0;color:#7a8981;font-size:14px;font-variant-numeric:tabular-nums}.track-row[aria-current=true] .track-number{color:#316240;font-weight:650}.track-title{flex:1;min-width:0;font-size:15px;font-weight:550;line-height:1.4}.track-duration{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.track-action{display:grid;place-items:center;color:#4d6a59;width:27px;height:27px;border:1px solid #e1e8e0;border-radius:50%}.track-action svg{width:11px;height:11px}.track-row[aria-current=true] .track-action{border-color:#427453;background:#427453;color:#fff}.demo-note{display:block;color:#65764f;font-size:13px;font-weight:400;margin-top:1px}.track-row.excluded{opacity:.58}.offline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px 0}.offline p{font-size:14px;line-height:1.5;margin:0;color:var(--muted);max-width:580px}.offline button{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #ccd9cc;border-radius:11px;padding:10px 14px;color:var(--green);font-size:14px}.offline button:hover{background:#e8f0e5}.offline svg{width:18px;height:18px}footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{text-underline-offset:4px}.key-hint{font-size:13px}.key-hint kbd{font:inherit;border:1px solid #d6dfd5;border-radius:4px;padding:2px 5px}#announcement{margin:0}.offline-status{display:block;margin-top:4px;color:var(--green)}
+@media(max-width:760px){.shell{padding:24px 18px}.intro{margin-top:30px}.edition{font-size:13px}.workspace{grid-template-columns:1fr;gap:20px}.player{position:relative;top:auto}.now{min-height:154px;padding:28px 0 24px}.modes{gap:8px}.mode{flex:1;justify-content:center;min-width:0;gap:6px;padding:11px 9px;font-size:14px;flex-wrap:wrap}.mode .mode-time{font-size:13px}.transport{justify-content:center;gap:clamp(12px,5vw,30px)}.library-head{padding:22px 22px 16px}.offline{align-items:flex-start}.key-hint{display:none}}
+@media(max-width:380px){.shell{padding:20px 12px}.edition{max-width:112px;text-align:right}.player{padding:23px 20px}.mode{flex-basis:40%}.mode:last-child{flex-grow:0}.track-row{padding:12px 8px;gap:9px}.settings{gap:8px}.offline{flex-wrap:wrap}.transport{gap:13px}.play{width:66px;height:66px}.intro p{max-width:280px}}
+@media(prefers-reduced-motion:reduce){.playing .signal i{animation:none}}
+.mic-tip{margin-top:10px!important;font-size:14px!important}.transcript{border-top:1px solid #ffffff24;margin-top:15px;padding-top:10px;color:#d8e4db;font-size:14px;line-height:1.65}.transcript summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.transcript p{margin:12px 0}.track-title .demo-note{margin-top:4px;font-size:12px;line-height:1.45}</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="/" aria-label="Kairos home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>KAIROS</a><span class="edition">TWB demo</span></header>
+<div class="intro"><span class="eyebrow">Listen. Rehearse. Repeat.</span><h1>Demo audio, one step at a time.</h1><p>The same recorded voice and pace as the 3:15 demo, balanced for phone playback.</p><p class="mic-tip">Playing through a microphone? Start at a moderate phone volume and check the sound before presenting.</p></div>
+<div id="enhanced" hidden>
+<div class="modes" role="group" aria-label="Playback sessions">
+<button class="mode" data-mode="all" aria-pressed="true">Play full demo <span class="mode-time" id="all-time">3:15</span></button>
+</div>
+</div>
+<div class="workspace">
+<section class="player" aria-label="Audio player">
+<div class="player-top"><span class="badge"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="state-label">Ready to rehearse</span></span><span id="chapter-count">1 / 11</span></div>
+<div class="now"><small id="slide-label">Step 1 · AI interview</small><h2 id="track-title">AI interview</h2><p id="up-next">Up next: Itemised budget</p></div>
+<audio class="native" id="audio" controls preload="metadata" src="./demo-audio/all.m4a" aria-label="Full Kairos demo audio">Your browser does not support audio playback.</audio>
+<div id="custom-controls" hidden>
+<div class="progress-label"><span id="session-title">Full demo · 11 sections</span><span id="section-time">0:00 in section</span></div>
+<label for="seek" class="sr-only">Playback position in this session</label><input class="seek" id="seek" type="range" min="0" max="0" step="0.1" value="0" disabled>
+<div class="times" aria-hidden="true"><span id="elapsed">0:00</span><span id="duration">3:15</span></div>
+<div class="transport">
+<button class="icon-button" id="previous" aria-label="Previous section" title="Previous section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z"/></svg></button>
+<button class="icon-button skip" id="back" aria-label="Back 10 seconds" title="Back 10 seconds"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7a10 10 0 1 1-3 10M7 2v5H2"/><text x="14" y="18" text-anchor="middle">10</text></svg></button>
+<button class="play" id="play" aria-label="Play"><svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
+<button class="icon-button skip" id="forward" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7a10 10 0 1 0 3 10M21 2v5h5"/><text x="14" y="18" text-anchor="middle">10</text></svg></button>
+<button class="icon-button" id="next" aria-label="Next section" title="Next section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z"/></svg></button>
+</div>
+<div class="settings"><label class="repeat"><input type="checkbox" id="repeat"><span id="repeat-label">Repeat session</span></label><label class="speed" for="speed">Speed <span class="select"><select id="speed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></span></label></div>
+<div class="player-links"><button class="text-button" id="restart">Start over</button><a class="download" id="download" href="./demo-audio/all.m4a" download="Kairos-Demo.m4a">Download audio</a></div>
+</div>
+<details class="transcript"><summary>Read this section</summary><div id="transcript"></div></details><p id="error" role="alert" hidden></p>
+</section>
+<section class="library" aria-labelledby="sections-title"><div class="library-head"><h2 id="sections-title">The demo in eleven steps</h2><p>Choose one to practise on its own. Turn on repeat to keep it playing.</p></div><ol id="track-list" class="track-list"></ol><noscript><p style="padding:0 24px 20px">Enable JavaScript to choose sections and use rehearsal controls. The full demo plays above.</p></noscript></section>
+</div>
+<div class="offline" id="offline-panel" hidden><p>Keep this tab open for background listening.<span class="offline-status" id="offline-status" role="status">Save all audio here to rehearse without a connection.</span></p><button id="offline-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span id="offline-label">Save for offline</span></button></div>
+<footer><span><a href="./ugo-audio.html">Ugo’s pitch audio</a></span><span class="key-hint"><kbd>space</kbd> to play or pause</span></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</div>
+<script>
+// CATALOG_START
+const CATALOG = {
+  "title": "TWB demo audio",
+  "date": "2026-12-25",
+  "tracks": [
+    {
+      "id": "ai-interview",
+      "number": 1,
+      "title": "AI interview",
+      "description": "The need, who gets paid and the Remita reference",
+      "file": "tracks/01-ai-interview.m4a",
+      "duration": 38.816,
+      "size": 621166,
+      "sha256": "2661ee6691f270d3447d55c92b084270f8803ecb1b1b426ed02053a07676cec2",
+      "source_start": 2.4,
+      "source_end": 41.21575,
+      "transcript": [
+        "Ugochukwu needs help with his school fees, and so having created an account, he signs up to the website and goes ahead to create a cause.",
+        "As you can see, he doesn't just fill a form. This is an interview with AI, and that is a real live model answering. It asks for what exactly the money is for. It asks for who exactly gets paid, how much will be paid, and when exactly the money is due.",
+        "You can see it asks for the Remita reference in this case, because he claims to be a student of a federal university who wants to pay his fees. This is the detail that he cannot forge, and even if it seems like the AI interviewer isn't thorough in drilling him for document proofs and the like, it notes this verifiable detail and goes ahead to create the case for him."
+      ]
+    },
+    {
+      "id": "itemised-budget",
+      "number": 2,
+      "title": "Itemised budget",
+      "description": "The amount and the institution to be paid",
+      "file": "tracks/02-itemised-budget.m4a",
+      "duration": 8.975,
+      "size": 146403,
+      "sha256": "4f16e9b1f8fd81b7f0848901a516b40779817edc33de757392167939ce58267a",
+      "source_start": 41.237,
+      "source_end": 50.211875,
+      "transcript": [
+        "And then out comes the published itemised budget, with the receiver of the money clearly stated. In this case, three hundred thousand naira to be paid to the University of Lagos."
+      ]
+    },
+    {
+      "id": "nin-face-check",
+      "number": 3,
+      "title": "NIN and face check",
+      "description": "The identity check shown in the recording",
+      "file": "tracks/03-nin-face-check.m4a",
+      "duration": 8.426,
+      "size": 137194,
+      "sha256": "b244b1ad225803abdc8fb0ba0e215749096109a07f872972f29c30bb8254f689",
+      "source_start": 50.451,
+      "source_end": 58.87725,
+      "transcript": [
+        "He then proves who he is, with his NIN and his face matched against the registry. This is important, because an NIN number can be leaked, but not a live face."
+      ]
+    },
+    {
+      "id": "fraud-check",
+      "number": 4,
+      "title": "Fraud and bill check",
+      "description": "The checks described before fundraising",
+      "file": "tracks/04-fraud-check.m4a",
+      "duration": 10.271,
+      "size": 163405,
+      "sha256": "9e25c546ee50943723782be283eda64e96b37d8cbfc64edf3fe2977a5392bffb",
+      "source_start": 58.881,
+      "source_end": 69.152,
+      "transcript": [
+        "And this is where it runs the fraud check. It scans for reused images, contradictory dates and unrealistic budgets, and also in this case a valid Remita number that is actually owned by Ugochukwu."
+      ]
+    },
+    {
+      "id": "okefe-donates",
+      "number": 5,
+      "title": "Okefe donates",
+      "description": "His contribution, the fee shown first and escrow",
+      "file": "tracks/05-okefe-donates.m4a",
+      "duration": 14.521,
+      "size": 230525,
+      "sha256": "836cf0d8241e0a14ca865e4755476563e9f3c9951c7420bee4c6723be885f3e5",
+      "source_start": 71.667,
+      "source_end": 86.188,
+      "transcript": [
+        "Now, we see a donor named Okefe, who gives a hundred and fifty thousand naira. Before he agreed, he is shown what we would take. This is tentatively two percent, capped at five thousand naira. All this lands in escrow, not in Ugo's account."
+      ]
+    },
+    {
+      "id": "anonymous-donation",
+      "number": 6,
+      "title": "Share the link, give anonymously",
+      "description": "A WhatsApp link opened in a private browser",
+      "file": "tracks/06-anonymous-donation.m4a",
+      "duration": 22.41,
+      "size": 367399,
+      "sha256": "9ec255c9e50740eaafa0c5a494cf459ef39a314495ca59d2dd8c1a5e077ca435",
+      "source_start": 88.533,
+      "source_end": 110.943,
+      "transcript": [
+        "While signing up on Kairos is very easy, some people might still choose not to and so Ugochukwu can copy this link and paste it on any social media platform, WhatsApp in this case.",
+        "Anyone who sees this link can click on it or copy it and paste it in any browser. Now this potential donor pastes it on the private browser and as you can see the donation will be anonymous."
+      ]
+    },
+    {
+      "id": "abigail-donates",
+      "number": 7,
+      "title": "Abigail donates the balance",
+      "description": "Two accounts, the remaining balance and the upkeep fee",
+      "file": "tracks/07-abigail-donates.m4a",
+      "duration": 30.947,
+      "size": 503125,
+      "sha256": "fe116ea1b3e699600f3d9cd07a58f00976e5afb3ed393764c7657331fa768da4",
+      "source_start": 115.904,
+      "source_end": 146.851,
+      "transcript": [
+        "Now, on the left is Ugochukwu's account, and on the right is another potential donor, namely Abigail. These are two separate browsers with the named accounts logged in.",
+        "Now as you can see, a hundred and forty seven thousand naira has been raised by Okefe, and a hundred and fifty three thousand naira is still needed. Abigail donates this balance.",
+        "Before she agrees to pay, notice that she is told what portion of the amount will be taken to maintain the app. As earlier mentioned, this is our tentative business model. We resort to this when we are unable to get any sponsors at all."
+      ]
+    },
+    {
+      "id": "live-updates",
+      "number": 8,
+      "title": "Live updates",
+      "description": "Balances update and Ugo gets a notification",
+      "file": "tracks/08-live-updates.m4a",
+      "duration": 8.667,
+      "size": 141725,
+      "sha256": "fe9ed7f32b91ffd196ede903acae856f8e8dbbbbf7c7a25ba4d0fc4f005b7b35",
+      "source_start": 147.906,
+      "source_end": 156.573,
+      "transcript": [
+        "Notice also that as soon as she gives this money, it updates automatically everywhere, and Ugo gets a notification that his money is complete."
+      ]
+    },
+    {
+      "id": "wallet",
+      "number": 9,
+      "title": "Wallet and escrow",
+      "description": "Why the organiser cannot withdraw the money",
+      "file": "tracks/09-wallet.m4a",
+      "duration": 12.168,
+      "size": 200029,
+      "sha256": "04186cd407584f406c8b8f38e27ebe1ed3da29a374a44c6a044a43f9aa505702",
+      "source_start": 157.092,
+      "source_end": 169.26039583333332,
+      "transcript": [
+        "Now, let's look at Ugo's wallet. Notice that this money does not land in Ugo's account, neither can Ugo even withdraw any of it. The money is kept in escrow with a licensed partner, and Ugo cannot touch any of it."
+      ]
+    },
+    {
+      "id": "pay-fees",
+      "number": 10,
+      "title": "Pay fees",
+      "description": "Check the bill, settle it and get the receipt",
+      "file": "tracks/10-pay-fees.m4a",
+      "duration": 12.549,
+      "size": 204719,
+      "sha256": "003dfeada528f213dc5e7a8bf9c0ea29e2cd1f39b414c6e629d57a84c0704579",
+      "source_start": 169.594,
+      "source_end": 182.143,
+      "transcript": [
+        "He clicks on Pay fees, and the AI, after getting results from the API, confirms the biller, the amount, and checks if it is unpaid, and then it settles it. We then get a receipt from the university."
+      ]
+    },
+    {
+      "id": "donor-receipt",
+      "number": 11,
+      "title": "Donor receipt",
+      "description": "Abigail sees her own share of the payment",
+      "file": "tracks/11-donor-receipt.m4a",
+      "duration": 13.328,
+      "size": 219290,
+      "sha256": "690563ef436955f232255da99c397c956b8342171ef99f4e22a25fe566bb1f6a",
+      "source_start": 182.405,
+      "source_end": 195.73333333333332,
+      "transcript": [
+        "As soon as this payment is made, Abigail gets notified that Ugo's fees has been paid, as well as a breakdown of what portion of her donation paid the fees. She does not just get a thank you, she gets a receipt, one that she can inspect herself."
+      ]
+    }
+  ],
+  "sessions": {
+    "all": {
+      "file": "all.m4a",
+      "duration": 195.733,
+      "size": 2975974,
+      "sha256": "dc34bc4907d77e59192f179241b6c31833e58f5dfe5ce3118e271a32ced46ac3",
+      "chapters": [
+        {
+          "id": "ai-interview",
+          "start": 0.0,
+          "end": 41.21575
+        },
+        {
+          "id": "itemised-budget",
+          "start": 41.21575,
+          "end": 50.211875
+        },
+        {
+          "id": "nin-face-check",
+          "start": 50.211875,
+          "end": 58.87725
+        },
+        {
+          "id": "fraud-check",
+          "start": 58.87725,
+          "end": 71.567
+        },
+        {
+          "id": "okefe-donates",
+          "start": 71.567,
+          "end": 88.433
+        },
+        {
+          "id": "anonymous-donation",
+          "start": 88.433,
+          "end": 115.804
+        },
+        {
+          "id": "abigail-donates",
+          "start": 115.804,
+          "end": 147.906
+        },
+        {
+          "id": "live-updates",
+          "start": 147.906,
+          "end": 156.573
+        },
+        {
+          "id": "wallet",
+          "start": 156.573,
+          "end": 169.26039583333332
+        },
+        {
+          "id": "pay-fees",
+          "start": 169.26039583333332,
+          "end": 182.20089583333333
+        },
+        {
+          "id": "donor-receipt",
+          "start": 182.20089583333333,
+          "end": 195.73333333333332
+        }
+      ]
+    }
+  },
+  "source": {
+    "file": "hackathons/2026-12 TWD/final materials/Kairos-TWB-Demo.mp4",
+    "sha256": "72e679dfb16a5ab311381bd1c988f352df31e1242143c4100b8e56cc0d9bd37c",
+    "duration": 195.733333,
+    "note": "Audio of the TWB demo (Kairos-TWB-Demo.mp4). The movie is unchanged."
+  },
+  "processing": {
+    "filters": "highpass=f=80,lowpass=f=10000,equalizer=f=2300:t=o:w=1.2:g=1.5,acompressor=threshold=0.14:ratio=2.5:attack=10:release=130:knee=3:makeup=1",
+    "target_lufs": -16,
+    "target_true_peak_dbtp": -2,
+    "note": "Whole-recording speech levelling; original voice, words, pace and timing retained."
+  },
+  "revision": "2533c47b1709"
+};
+// CATALOG_END
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+const tracks = CATALOG.tracks;
+const byId = new Map(tracks.map(t => [t.id,t]));
+const media = navigator.mediaSession;
+let mode='all', solo='ai-interview', currentId='', scrubbing=false, pendingSeek=null, loadId=0, lastSave=0;
+const format = value => { const n=Math.max(0,Math.floor(value||0)); return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`; };
+const asset = (file,hash) => `./demo-audio/${file}?v=${hash.slice(0,12)}`;
+const readSaved = () => { try { return JSON.parse(localStorage.getItem('kairos-twb-demo-rehearsal')||'null'); } catch { return null; } };
+function save(force=false){
+ if(!force && Date.now()-lastSave<1500)return;
+ lastSave=Date.now();
+ try{localStorage.setItem('kairos-twb-demo-rehearsal',JSON.stringify({revision:CATALOG.revision,mode,solo,time:pendingSeek??audio.currentTime,speed:audio.playbackRate,repeat:audio.loop}));}catch{}
+}
+function session(){return mode==='single'?{...byId.get(solo),chapters:[{id:solo,start:0,end:byId.get(solo).duration}]}:CATALOG.sessions[mode];}
+function chapter(){const chapters=session().chapters; return chapters.find(c=>audio.currentTime>=c.start&&audio.currentTime<c.end)|| (audio.currentTime>=chapters.at(-1).end?chapters.at(-1):chapters[0]);}
+function announce(message){$('announcement').textContent=message;}
+function showError(message){$('error').textContent=message;$('error').hidden=false;}
+function syncMedia(){
+ if(!media)return;
+ try{
+  media.playbackState=audio.ended?'none':audio.paused?'paused':'playing';
+  if(Number.isFinite(audio.duration)&&audio.duration>0&&media.setPositionState)media.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate,position:Math.max(0,Math.min(audio.currentTime,audio.duration))});
+ }catch{}
+}
+function sync(){
+ const s=session(), c=chapter(), track=byId.get(c.id), playing=!audio.paused&&!audio.ended;
+ const duration=Number.isFinite(audio.duration)?audio.duration:s.duration;
+ if(currentId!==c.id){
+  currentId=c.id;$('track-title').textContent=track.title;$('slide-label').textContent=`Step ${track.number} · Demo audio`;
+  const index=s.chapters.indexOf(c), next=s.chapters[index+1];
+  $('up-next').textContent=mode==='single'?'Practising this section on its own.':next?`Up next: ${byId.get(next.id).title}`:'End of the demo.';
+  $('chapter-count').textContent=mode==='single'?`${track.number} / ${CATALOG.tracks.length}`:`${index+1} / ${s.chapters.length}`;
+  $('transcript').replaceChildren(...track.transcript.map(text=>{const p=document.createElement('p');p.textContent=text;return p;}));
+  for(const row of document.querySelectorAll('.track-row'))row.setAttribute('aria-current',String(row.dataset.id===c.id));
+  if(media&&typeof MediaMetadata==='function')media.metadata=new MediaMetadata({title:track.title,artist:'Team Kairos',album:mode==='single'?'Demo section':'Kairos demo'});
+ }
+ const ready=Number.isFinite(audio.duration)&&audio.duration>0;
+ $('seek').disabled=!ready;$('seek').max=duration;
+ if(!scrubbing)$('seek').value=pendingSeek??audio.currentTime;
+ const position=Number($('seek').value);
+ $('seek').style.setProperty('--progress',`${duration?position/duration*100:0}%`);
+ $('seek').setAttribute('aria-valuetext',`${format(position)} of ${format(duration)}`);
+ $('elapsed').textContent=format(position);$('duration').textContent=format(duration);
+ $('section-time').textContent=`${format(Math.max(0,audio.currentTime-c.start))} in section`;
+ $('play').setAttribute('aria-label',playing?'Pause':'Play');$('play-icon').toggleAttribute('hidden',playing);$('pause-icon').toggleAttribute('hidden',!playing);
+ document.querySelector('.player').classList.toggle('playing',playing);
+ $('state-label').textContent=audio.ended?'Session complete':playing?'Now playing':audio.currentTime>0?'Paused':'Ready to rehearse';
+ const index=mode==='single'?tracks.indexOf(track):s.chapters.indexOf(c);
+ $('previous').disabled=index===0 && audio.currentTime<=.1;
+ $('next').disabled=index===(mode==='single'?tracks.length:s.chapters.length)-1;
+ syncMedia();save();
+}
+async function playAudio(){
+ const requested=loadId;
+ try{await audio.play();}catch(e){if(e.name!=='AbortError'&&requested===loadId)showError('Playback could not start. Press Play to try again.');}
+}
+function choose(nextMode,nextSolo='ai-interview',play=true,position=0){
+ ++loadId;audio.pause();mode=nextMode;solo=nextSolo;currentId='';pendingSeek=Math.max(0,Math.min(position,session().duration-.01));
+ const s=session();audio.src=asset(s.file,s.sha256);audio.load();
+ audio.defaultPlaybackRate=audio.playbackRate=Number($('speed').value);audio.loop=$('repeat').checked;
+ for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+ $('session-title').textContent=mode==='single'?'Single step':'Full demo · 11 steps';
+ $('repeat-label').textContent=mode==='single'?'Repeat section':'Repeat session';
+ $('download').href=asset(s.file,s.sha256);$('download').download=`Kairos-Demo-${mode==='single'?solo:'full'}.m4a`;
+ $('error').hidden=true;sync();save(true);
+ if(play){if(mode==='single'&&matchMedia('(max-width:760px)').matches)document.querySelector('.player').scrollIntoView({block:'start',behavior:'instant'});announce(mode==='single'?`Playing ${byId.get(solo).title} only.`:'Playing the full demo.');playAudio();}
+}
+function seekTo(time){
+ const duration=Number.isFinite(audio.duration)?audio.duration:session().duration;
+ const position=Math.max(0,Math.min(time,duration));
+ if(audio.readyState>0){audio.currentTime=position;pendingSeek=null;}else pendingSeek=position;
+ sync();save(true);
+}
+function adjacent(delta){
+ const c=chapter(), s=session(), playing=!audio.paused;
+ if(delta<0&&audio.currentTime-c.start>3){seekTo(c.start);return;}
+ if(mode==='single'){
+  const next=tracks[tracks.findIndex(t=>t.id===solo)+delta];if(next)choose('single',next.id,playing);
+ }else{
+  const next=s.chapters[s.chapters.indexOf(c)+delta];if(next)seekTo(next.start);else if(delta<0)seekTo(0);
+ }
+}
+$('track-list').innerHTML=tracks.map(t=>`<li><button type="button" class="track-row" data-id="${t.id}" aria-current="false" aria-label="Play section ${t.number}: ${t.title} on its own"><span class="track-number" aria-hidden="true">${String(t.number).padStart(2,'0')}</span><span class="track-title">${t.title}<span class="demo-note">${t.description}</span></span><span class="track-duration">${format(t.duration)}</span><span class="track-action" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 2v12l10-6z"/></svg></span></button></li>`).join('');
+$('all-time').textContent=format(CATALOG.sessions.all.duration);
+for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>choose('all'));
+$('track-list').addEventListener('click',e=>{const row=e.target.closest('.track-row');if(row)choose('single',row.dataset.id);});
+$('play').addEventListener('click',()=>audio.paused?playAudio():audio.pause());
+$('back').addEventListener('click',()=>seekTo(audio.currentTime-10));$('forward').addEventListener('click',()=>seekTo(audio.currentTime+10));
+$('previous').addEventListener('click',()=>adjacent(-1));$('next').addEventListener('click',()=>adjacent(1));
+$('restart').addEventListener('click',()=>{seekTo(0);playAudio();});
+$('repeat').addEventListener('change',()=>{audio.loop=$('repeat').checked;save(true);});
+$('speed').addEventListener('change',()=>{audio.defaultPlaybackRate=audio.playbackRate=Number($('speed').value);syncMedia();save(true);});
+$('seek').addEventListener('pointerdown',()=>{scrubbing=true;});
+function stopScrubbing(){scrubbing=false;sync();}
+window.addEventListener('pointerup',stopScrubbing);window.addEventListener('pointercancel',stopScrubbing);$('seek').addEventListener('blur',stopScrubbing);
+$('seek').addEventListener('input',()=>seekTo(Number($('seek').value)));
+for(const name of ['timeupdate','durationchange','playing','pause','ended','seeked','ratechange','emptied'])audio.addEventListener(name,sync);
+audio.addEventListener('loadedmetadata',()=>{if(pendingSeek!==null){audio.currentTime=Math.min(pendingSeek,audio.duration);pendingSeek=null;}audio.playbackRate=Number($('speed').value);sync();});
+audio.addEventListener('playing',()=>{$('error').hidden=true;});
+audio.addEventListener('error',()=>{showError('The audio could not load. Check your connection, then choose the session again.');});
+window.addEventListener('pagehide',()=>save(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true);});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&(e.target===document.body||e.target===document.documentElement)){e.preventDefault();audio.paused?playAudio():audio.pause();}});
+if(navigator.audioSession){try{navigator.audioSession.type='playback';}catch{}}
+if(media){for(const [name,handler] of Object.entries({play:playAudio,pause:()=>audio.pause(),stop:()=>{audio.pause();seekTo(0);},seekbackward:({seekOffset=10})=>seekTo(audio.currentTime-seekOffset),seekforward:({seekOffset=10})=>seekTo(audio.currentTime+seekOffset),seekto:({seekTime})=>seekTo(seekTime),previoustrack:()=>adjacent(-1),nexttrack:()=>adjacent(1)})){try{media.setActionHandler(name,handler);}catch{}}}
+const saved=readSaved();
+if(saved&&saved.revision===CATALOG.revision){
+ if([...$('speed').options].some(o=>o.value===String(saved.speed)))$('speed').value=String(saved.speed);
+ $('repeat').checked=!!saved.repeat;
+ choose(['all','single'].includes(saved.mode)?saved.mode:'all',byId.has(saved.solo)?saved.solo:'ai-interview',false,Number.isFinite(saved.time)?saved.time:0);
+}else choose('all','ai-interview',false);
+$('enhanced').hidden=false;$('custom-controls').hidden=false;audio.hidden=true;
+// The worker is scoped to this one page; the product notification worker is untouched.
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+ $('offline-panel').hidden=false;
+ let registration;
+ const register=async()=>{registration=await navigator.serviceWorker.register('./demo-audio-sw.js',{scope:'./demo-audio.html'});const worker=registration.installing||registration.waiting;if(worker&&worker.state!=='activated')await new Promise((resolve,reject)=>{worker.addEventListener('statechange',()=>{if(worker.state==='activated')resolve();if(worker.state==='redundant')reject(new Error('Worker unavailable'));});});return registration.active;};
+ navigator.serviceWorker.addEventListener('message',e=>{
+  const d=e.data||{};if(d.revision!==CATALOG.revision)return;
+  if(d.type==='progress')$('offline-status').textContent=`Saving audio… ${d.done} of ${d.total} files`;
+  if(d.type==='saved'){$('offline-status').textContent='All sections saved on this browser. Ready for offline rehearsal.';$('offline-label').textContent='Saved for offline';$('offline-save').disabled=false;}
+  if(d.type==='failed'){$('offline-status').textContent='Could not save everything. Check your connection or available storage, then try again.';$('offline-label').textContent='Try saving again';$('offline-save').disabled=false;}
+ });
+ $('offline-save').addEventListener('click',async()=>{
+  $('offline-save').disabled=true;$('offline-label').textContent='Saving…';
+  try{const worker=await register();worker.postMessage({type:'save',revision:CATALOG.revision});}catch{$('offline-status').textContent='Offline saving is unavailable in this browser. You can download the current audio instead.';$('offline-save').disabled=false;$('offline-label').textContent='Try saving again';}
+ });
+ navigator.serviceWorker.getRegistration(new URL('./demo-audio.html',location.href).href).then(r=>{if(r?.active&&r.scope===new URL('./demo-audio.html',location.href).href)r.active.postMessage({type:'status',revision:CATALOG.revision});}).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>

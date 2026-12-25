@@ -3,6 +3,7 @@
   "page": "/audio-ptch.html",
   "rehearsalPage": "/ugo-audio.html",
   "demoAudioPage": "/faith-demo-audio.html",
+  "twbDemoAudioPage": "/demo-audio.html",
   "files": [
     {
       "source": "index.html",
@@ -39,6 +40,18 @@
       "destination": "public/faith-demo-audio-sw.js",
       "size": 3840,
       "sha256": "c0d1699c072f7c9d64b15c726f73d645bfb937184a489025523905d1140fd8ae"
+    },
+    {
+      "source": "demo-audio.html",
+      "destination": "public/demo-audio.html",
+      "size": 38486,
+      "sha256": "12e57beaa032b336cd5aefb258c04ad855296fc8e07efb6ab28b50aa8f9892f9"
+    },
+    {
+      "source": "demo-audio-sw.js",
+      "destination": "public/demo-audio-sw.js",
+      "size": 3792,
+      "sha256": "86d2147f529b5ba7ddd58ba10c753e6bc2389ca9b2fcfe84a62a216d5022bca7"
     },
     {
       "source": "ugo-audio/catalog.json",
@@ -189,6 +202,84 @@
       "destination": "public/faith-demo-audio/all.m4a",
       "size": 2606275,
       "sha256": "139aaceab652c7f0b5fd22579078d3ab58633222940565a4e9b04398724f8526"
+    },
+    {
+      "source": "demo-audio/catalog.json",
+      "destination": "public/demo-audio/catalog.json",
+      "size": 10400,
+      "sha256": "a11664411caabd6d89534db66152b9ec1985ccac7c415fc4744a79fb0547a2d9"
+    },
+    {
+      "source": "demo-audio/tracks/01-ai-interview.m4a",
+      "destination": "public/demo-audio/tracks/01-ai-interview.m4a",
+      "size": 621166,
+      "sha256": "2661ee6691f270d3447d55c92b084270f8803ecb1b1b426ed02053a07676cec2"
+    },
+    {
+      "source": "demo-audio/tracks/02-itemised-budget.m4a",
+      "destination": "public/demo-audio/tracks/02-itemised-budget.m4a",
+      "size": 146403,
+      "sha256": "4f16e9b1f8fd81b7f0848901a516b40779817edc33de757392167939ce58267a"
+    },
+    {
+      "source": "demo-audio/tracks/03-nin-face-check.m4a",
+      "destination": "public/demo-audio/tracks/03-nin-face-check.m4a",
+      "size": 137194,
+      "sha256": "b244b1ad225803abdc8fb0ba0e215749096109a07f872972f29c30bb8254f689"
+    },
+    {
+      "source": "demo-audio/tracks/04-fraud-check.m4a",
+      "destination": "public/demo-audio/tracks/04-fraud-check.m4a",
+      "size": 163405,
+      "sha256": "9e25c546ee50943723782be283eda64e96b37d8cbfc64edf3fe2977a5392bffb"
+    },
+    {
+      "source": "demo-audio/tracks/05-okefe-donates.m4a",
+      "destination": "public/demo-audio/tracks/05-okefe-donates.m4a",
+      "size": 230525,
+      "sha256": "836cf0d8241e0a14ca865e4755476563e9f3c9951c7420bee4c6723be885f3e5"
+    },
+    {
+      "source": "demo-audio/tracks/06-anonymous-donation.m4a",
+      "destination": "public/demo-audio/tracks/06-anonymous-donation.m4a",
+      "size": 367399,
+      "sha256": "9ec255c9e50740eaafa0c5a494cf459ef39a314495ca59d2dd8c1a5e077ca435"
+    },
+    {
+      "source": "demo-audio/tracks/07-abigail-donates.m4a",
+      "destination": "public/demo-audio/tracks/07-abigail-donates.m4a",
+      "size": 503125,
+      "sha256": "fe116ea1b3e699600f3d9cd07a58f00976e5afb3ed393764c7657331fa768da4"
+    },
+    {
+      "source": "demo-audio/tracks/08-live-updates.m4a",
+      "destination": "public/demo-audio/tracks/08-live-updates.m4a",
+      "size": 141725,
+      "sha256": "fe9ed7f32b91ffd196ede903acae856f8e8dbbbbf7c7a25ba4d0fc4f005b7b35"
+    },
+    {
+      "source": "demo-audio/tracks/09-wallet.m4a",
+      "destination": "public/demo-audio/tracks/09-wallet.m4a",
+      "size": 200029,
+      "sha256": "04186cd407584f406c8b8f38e27ebe1ed3da29a374a44c6a044a43f9aa505702"
+    },
+    {
+      "source": "demo-audio/tracks/10-pay-fees.m4a",
+      "destination": "public/demo-audio/tracks/10-pay-fees.m4a",
+      "size": 204719,
+      "sha256": "003dfeada528f213dc5e7a8bf9c0ea29e2cd1f39b414c6e629d57a84c0704579"
+    },
+    {
+      "source": "demo-audio/tracks/11-donor-receipt.m4a",
+      "destination": "public/demo-audio/tracks/11-donor-receipt.m4a",
+      "size": 219290,
+      "sha256": "690563ef436955f232255da99c397c956b8342171ef99f4e22a25fe566bb1f6a"
+    },
+    {
+      "source": "demo-audio/all.m4a",
+      "destination": "public/demo-audio/all.m4a",
+      "size": 2975974,
+      "sha256": "dc34bc4907d77e59192f179241b6c31833e58f5dfe5ce3118e271a32ced46ac3"
     }
   ]
 }
